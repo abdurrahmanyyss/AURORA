@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import com.aurora.R
 import com.aurora.data.local.AlarmEntity
 import com.aurora.data.local.ChallengeConfig
+import com.aurora.data.local.ChallengeType
 import com.aurora.data.repository.AlarmRepository
 import com.aurora.domain.usecase.AlarmScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -129,6 +130,7 @@ class AddEditAlarmViewModel @Inject constructor(
     fun saveAlarm(onSaved: () -> Unit) {
         viewModelScope.launch {
             val existing = _alarmState.value
+            val challengeTypeEnum = ChallengeType.valueOf(_challengeType.value)
             val alarm = AlarmEntity(
                 id = existing?.id ?: 0L,
                 title = _title.value,
@@ -140,7 +142,7 @@ class AddEditAlarmViewModel @Inject constructor(
                 vibrate = _vibrate.value,
                 volume = _volume.value,
                 snoozeMinutes = _snoozeMinutes.value,
-                challengeConfig = ChallengeConfig(type = _challengeType.value),
+                challengeConfig = ChallengeConfig(type = challengeTypeEnum),
                 createdAt = existing?.createdAt ?: System.currentTimeMillis(),
                 updatedAt = System.currentTimeMillis()
             )
@@ -301,7 +303,7 @@ fun AddEditAlarmScreen(
                 "TYPING" to stringResource(R.string.challenge_typing),
                 "SHAKE" to stringResource(R.string.challenge_shake),
                 "STEPS" to stringResource(R.string.challenge_steps),
-                "QR" to stringResource(R.string.challenge_qr),
+                "QR_CODE" to stringResource(R.string.challenge_qr),
                 "BARCODE" to stringResource(R.string.challenge_barcode)
             )
 

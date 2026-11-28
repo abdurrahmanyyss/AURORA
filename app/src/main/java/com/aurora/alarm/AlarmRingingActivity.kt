@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aurora.data.local.AlarmEntity
+import com.aurora.data.local.ChallengeType
 import com.aurora.data.repository.AlarmRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -78,17 +79,17 @@ class AlarmRingingActivity : AppCompatActivity() {
 
     @Composable
     fun AlarmRingingScreen() {
-        var showChallenge by remember { mutableStateOf(alarm?.challengeConfig?.type != "NONE") }
+        var showChallenge by remember { mutableStateOf(alarm?.challengeConfig?.type != ChallengeType.NONE) }
 
         if (showChallenge) {
             when (alarm?.challengeConfig?.type) {
-                "MATH" -> com.aurora.presentation.challenge.MathChallengeScreen(onSuccess = { dismissAlarm() })
-                "MEMORY" -> com.aurora.presentation.challenge.MemoryChallengeScreen(onSuccess = { dismissAlarm() })
-                "TYPING" -> com.aurora.presentation.challenge.TypingChallengeScreen(onSuccess = { dismissAlarm() })
-                "SHAKE" -> com.aurora.presentation.challenge.ShakeChallengeScreen(onSuccess = { dismissAlarm() })
-                "STEPS" -> com.aurora.presentation.challenge.StepsChallengeScreen(onSuccess = { dismissAlarm() })
-                "QR_CODE" -> com.aurora.presentation.challenge.QRChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
-                "BARCODE" -> com.aurora.presentation.challenge.BarcodeChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
+                ChallengeType.MATH -> com.aurora.presentation.challenge.MathChallengeScreen(onSuccess = { dismissAlarm() })
+                ChallengeType.MEMORY -> com.aurora.presentation.challenge.MemoryChallengeScreen(onSuccess = { dismissAlarm() })
+                ChallengeType.TYPING -> com.aurora.presentation.challenge.TypingChallengeScreen(onSuccess = { dismissAlarm() })
+                ChallengeType.SHAKE -> com.aurora.presentation.challenge.ShakeChallengeScreen(onSuccess = { dismissAlarm() })
+                ChallengeType.STEPS -> com.aurora.presentation.challenge.StepsChallengeScreen(onSuccess = { dismissAlarm() })
+                ChallengeType.QR_CODE -> com.aurora.presentation.challenge.QRChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
+                ChallengeType.BARCODE -> com.aurora.presentation.challenge.BarcodeChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
                 else -> AlarmControls()
             }
         } else {
