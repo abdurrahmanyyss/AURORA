@@ -3,6 +3,9 @@ package com.aurora.data.local
 import android.net.Uri
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import androidx.room.TypeConverters
+import com.aurora.data.local.ChallengeConfig
+import com.aurora.data.local.DismissalBehavior
 
 @Entity(tableName = "alarms")
 data class AlarmEntity(
