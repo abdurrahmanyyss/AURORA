@@ -87,7 +87,7 @@ class AlarmRingingActivity : AppCompatActivity() {
                 "TYPING" -> com.aurora.presentation.challenge.TypingChallengeScreen(onSuccess = { dismissAlarm() })
                 "SHAKE" -> com.aurora.presentation.challenge.ShakeChallengeScreen(onSuccess = { dismissAlarm() })
                 "STEPS" -> com.aurora.presentation.challenge.StepsChallengeScreen(onSuccess = { dismissAlarm() })
-                "QR" -> com.aurora.presentation.challenge.QRChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
+                "QR_CODE" -> com.aurora.presentation.challenge.QRChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
                 "BARCODE" -> com.aurora.presentation.challenge.BarcodeChallengeScreen(onSuccess = { dismissAlarm() }, challengeData = alarm?.challengeConfig?.data ?: "AURORA-ALARM-${System.currentTimeMillis()}")
                 else -> AlarmControls()
             }
