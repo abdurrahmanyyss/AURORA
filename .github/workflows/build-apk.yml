@@ -31,6 +31,13 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      - name: Verify Java setup
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME"
+          java -version
+          which java
+          javac -version
+
       - name: Build with Gradle
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
